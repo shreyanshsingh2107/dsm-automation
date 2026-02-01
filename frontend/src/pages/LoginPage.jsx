@@ -27,11 +27,11 @@ function LoginPage({ onLogin }) {
   return (
     <div className="flex justify-center items-center min-h-screen p-4 md:p-6 bg-gradient-to-br from-indigo-600 via-purple-600 to-purple-700 relative overflow-hidden">
       <div className="absolute -top-1/2 -right-1/2 w-[200%] h-[200%] bg-radial-gradient animate-pulse-slow"></div>
-      <div className="bg-white p-6 md:p-8 lg:p-12 rounded-2xl shadow-2xl text-center w-full max-w-sm md:max-w-md lg:min-w-[400px] relative z-10 backdrop-blur-sm border border-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
-        <h1 className="text-2xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 via-primary to-purple-600 bg-clip-text text-transparent">
+      <div className="bg-white p-6 md:p-8 lg:p-10 rounded-2xl shadow-2xl text-center w-full max-w-sm md:max-w-md lg:min-w-[400px] relative z-10 backdrop-blur-sm border border-white/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
+        <h1 className="text-2xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
           DSM Automation
         </h1>
-        <p className="text-secondary text-sm md:text-base mb-6 md:mb-8 font-normal">
+        <p className="text-gray-600 text-sm md:text-base mb-6 md:mb-8 font-normal">
           Daily Status Meeting Submission
         </p>
         
@@ -43,9 +43,9 @@ function LoginPage({ onLogin }) {
         
         <button 
           onClick={handleGoogleLogin} 
-          className="flex items-center justify-center gap-4 w-full p-3 md:p-4 bg-white border-2 border-gray-200 rounded-lg text-base font-medium text-gray-900 cursor-pointer transition-all duration-200 relative overflow-hidden hover:border-primary hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm group"
+          className="flex items-center justify-center gap-4 w-full p-3 md:p-4 bg-white border-2 border-gray-200 rounded-lg text-base font-medium text-gray-900 cursor-pointer transition-all duration-200 relative overflow-hidden hover:border-indigo-600 hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:shadow-sm group"
         >
-          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-primary/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-300"></div>
+          <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-indigo-600/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-300"></div>
           <svg 
             width="18" 
             height="18" 

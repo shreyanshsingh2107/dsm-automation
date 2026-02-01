@@ -5,6 +5,7 @@ import { SubmitDsmDto } from './dto/submit-dsm.dto';
 export interface UserFromJwt {
   email: string;
   name: string;
+  isAdmin?: boolean;
 }
 
 @Injectable()

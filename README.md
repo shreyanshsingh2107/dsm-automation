@@ -9,6 +9,7 @@ A production-ready web application that automates Daily Status Meeting (DSM) sub
 - **Google Sheets Integration**: Automatic cell population based on user name, date, and type
 - **Duplicate Prevention**: Prevents multiple submissions for the same date + type combination
 - **User Validation**: Users can only submit updates for themselves
+- **Admin System**: Role-based access control with admin and normal user roles
 - **Error Handling**: Comprehensive error messages for all failure scenarios
 
 ## Tech Stack
@@ -121,11 +122,20 @@ GOOGLE_CALLBACK_URL=http://localhost:3001/auth/google/callback
 
 GOOGLE_SHEET_ID=your-google-sheet-id
 GOOGLE_SERVICE_ACCOUNT_JSON=path/to/service-account-credentials.json
+
+ADMIN_EMAILS=admin1@example.com,admin2@example.com
+ADMIN_NAMES=Admin User,Manager Name
 ```
 
 **Note for `GOOGLE_SERVICE_ACCOUNT_JSON`**:
 - You can provide a path to the JSON file: `./credentials/service-account.json`
 - Or provide the JSON content as a string (useful for deployment)
+
+**Admin Configuration**:
+- `ADMIN_EMAILS`: Comma-separated list of admin email addresses
+- `ADMIN_NAMES`: Comma-separated list of admin names (alternative to emails)
+- Users matching either list will have admin privileges
+- Admin status is included in JWT token and visible in the UI
 
 ### 4. Frontend Configuration
 
@@ -208,6 +218,7 @@ npm run build
 - `GET /auth/google` - Initiate Google OAuth login
 - `GET /auth/google/callback` - Google OAuth callback (handles redirect)
 - `GET /auth/me` - Get current user (requires JWT)
+  - Returns user info including `isAdmin` boolean field
 
 ### DSM Submission
 - `POST /dsm/submit` - Submit DSM update (requires JWT)
@@ -217,9 +228,26 @@ npm run build
 
 - JWT tokens for API authentication
 - User can only submit for themselves (name extracted from JWT)
+- Role-based access control (Admin and Normal users)
+- Admin-only routes protected with `AdminGuard`
 - Prevents overwriting existing data in Google Sheet
 - Environment variables for all secrets
 - CORS protection
+
+## Admin System
+
+The application supports role-based access control with admin and normal user roles:
+
+### Configuration
+- Set `ADMIN_EMAILS` environment variable with comma-separated admin emails
+- Or set `ADMIN_NAMES` environment variable with comma-separated admin names
+- Users matching either list will be granted admin privileges
+
+### Features
+- Admin status is included in JWT token
+- Admin badge displayed in UI for admin users
+- Use `@UseGuards(AdminGuard)` decorator to protect admin-only routes
+- Example: `@Get('admin/users') @UseGuards(AdminGuard) async getUsers() { ... }`
 
 ## Error Handling
 
